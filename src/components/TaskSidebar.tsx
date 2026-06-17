@@ -109,7 +109,7 @@ export function TaskSidebar({ tasks, editMode, isLoading, error, onAddTask, onDe
   };
 
   return (
-    <aside className="rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-panel">
+    <aside className="sticky top-5 self-start max-h-[calc(100vh-2.5rem)] overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-panel">
       <div>
         <h2 className="text-base font-bold text-slate-900">Tarefas</h2>
         <p className="mt-1 text-xs text-slate-500">Cards salvos na coleção tasks do Firestore.</p>
