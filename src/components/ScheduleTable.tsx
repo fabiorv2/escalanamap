@@ -1,4 +1,4 @@
-import { Coffee, Plus } from "lucide-react";
+import { Coffee, Plus, Save, Shuffle } from "lucide-react";
 import type { ScheduleDay, Shift } from "../types";
 import { JiggleCell } from "./JiggleCell";
 
@@ -9,6 +9,7 @@ type ScheduleTableProps = {
   onRemoveAssignment: (assignmentId: string) => void;
   onRemoveAssignedTask: (assignmentId: string, taskId: string) => void;
   onAddAssignment: (dayId: string, shift: Shift) => void;
+  onToggleEdit: () => void;
 };
 
 function ShiftCell({
@@ -54,11 +55,24 @@ function WeekTable({
   onRemoveAssignment,
   onRemoveAssignedTask,
   onAddAssignment,
+  onToggleEdit,
 }: WeekTableProps) {
   return (
     <section className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-panel">
-      <div className="border-b border-slate-200 bg-white px-4 py-3">
+      <div className="flex items-center justify-between border-b border-slate-200 bg-white px-4 py-2.5">
         <h2 className="text-sm font-black uppercase tracking-wide text-navy">Semana {weekNumber}</h2>
+        <button
+          className={
+            editMode
+              ? "flex items-center gap-1.5 rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-500"
+              : "flex items-center gap-1.5 rounded-md bg-amber-500 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-amber-400"
+          }
+          type="button"
+          onClick={onToggleEdit}
+        >
+          {editMode ? <Save className="h-3.5 w-3.5" aria-hidden="true" /> : <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />}
+          {editMode ? "Salvar Alterações" : "Editar Escala"}
+        </button>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[760px] border-collapse text-sm">
@@ -153,6 +167,7 @@ export function ScheduleTable({
   onRemoveAssignment,
   onRemoveAssignedTask,
   onAddAssignment,
+  onToggleEdit,
 }: ScheduleTableProps) {
   if (schedule.length === 0) {
     return (
@@ -182,6 +197,7 @@ export function ScheduleTable({
           onRemoveAssignment={onRemoveAssignment}
           onRemoveAssignedTask={onRemoveAssignedTask}
           onAddAssignment={onAddAssignment}
+          onToggleEdit={onToggleEdit}
         />
       ))}
     </div>

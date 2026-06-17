@@ -307,6 +307,7 @@ function App() {
                 setSchedule((current) => removeAssignedTask(current, assignmentId, taskId))
               }
               onAddAssignment={handleAddManualAssignment}
+              onToggleEdit={() => setEditMode((current) => !current)}
             />
             <TaskSidebar
               tasks={tasks}
